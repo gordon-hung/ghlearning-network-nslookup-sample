@@ -26,11 +26,12 @@ public class NslookupController : ControllerBase
 			queryType: (QueryType)Enum.Parse(typeof(QueryType), queryType),
 			cancellationToken: HttpContext.RequestAborted)
 			.ConfigureAwait(false);
-		if (result.Answers.ARecords().Any())
+		// Return every answer record (A, AAAA, MX, CNAME, TXT, ...), not just A records, so non-A queries work.
+		if (result.Answers.Count > 0)
 		{
-			foreach (var aRecord in result.Answers.ARecords())
+			foreach (var record in result.Answers)
 			{
-				yield return aRecord.ToString();
+				yield return record.ToString();
 			}
 		}
 		else

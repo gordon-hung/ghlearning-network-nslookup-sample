@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 
 using DnsClient;
 using DnsClient.Protocol;
@@ -54,6 +54,20 @@ public class NslookupControllerTests
 		var result = await ToListAsync(CreateController().GetNslookupAsync(lookupClient, "example.com", "A"));
 
 		Assert.Equal([first.ToString(), second.ToString()], result);
+	}
+
+	[Fact]
+	public async Task GetNslookupAsync_WithMxRecords_ReturnsEveryRecord()
+	{
+		var mx = new DnsClient.Protocol.MxRecord(
+			new ResourceRecordInfo("example.com.", ResourceRecordType.MX, QueryClass.IN, 300, 20),
+			10,
+			DnsString.Parse("mail.example.com."));
+		var lookupClient = CreateLookupClient(mx);
+
+		var result = await ToListAsync(CreateController().GetNslookupAsync(lookupClient, "example.com", "MX"));
+
+		Assert.Equal([mx.ToString()], result);
 	}
 
 	[Fact]

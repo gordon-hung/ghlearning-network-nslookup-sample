@@ -1,4 +1,4 @@
-# ghlearning-network-nslookup-sample
+﻿# ghlearning-network-nslookup-sample
 
 [![.NET](https://github.com/gordon-hung/ghlearning-network-nslookup-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-network-nslookup-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-network-nslookup-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-network-nslookup-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-network-nslookup-sample)
 
@@ -31,7 +31,7 @@ nslookup google.com
 
 | 方法 | 路由 | 說明 |
 |---|---|---|
-| GET | `/api/nslookup/{domain}?queryType=A` | 以串流回傳 `domain` 的 A 記錄。`queryType` 為 DnsClient 的 `QueryType` 名稱（`A`、`AAAA`、`MX`…）。查無結果時回傳 `UnKnown 找不到 {domain}: Non-existent domain`。 |
+| GET | `/api/nslookup/{domain}?queryType=A` | 以串流回傳 `domain` 的所有回應記錄（A、AAAA、MX、CNAME…）。`queryType` 為 DnsClient 的 `QueryType` 名稱（`A`、`AAAA`、`MX`…）。查無結果時回傳 `UnKnown 找不到 {domain}: Non-existent domain`。 |
 | GET | `/api/info` | 機器名稱、主機名稱、主機 IP、執行環境、作業系統版本與處理器數量。 |
 | GET | `/healthz` | 健康檢查。 |
 

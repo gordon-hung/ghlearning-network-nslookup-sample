@@ -1,4 +1,4 @@
-# ghlearning-network-nslookup-sample
+﻿# ghlearning-network-nslookup-sample
 
 [![.NET](https://github.com/gordon-hung/ghlearning-network-nslookup-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-network-nslookup-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-network-nslookup-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-network-nslookup-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-network-nslookup-sample)
 
@@ -31,7 +31,7 @@ nslookup google.com
 
 | Method | Route | Description |
 |---|---|---|
-| GET | `/api/nslookup/{domain}?queryType=A` | Streams the A records of `domain`. `queryType` is a DnsClient `QueryType` name (`A`, `AAAA`, `MX`...). Returns `UnKnown 找不到 {domain}: Non-existent domain` when nothing is found. |
+| GET | `/api/nslookup/{domain}?queryType=A` | Streams every answer record of `domain` (A, AAAA, MX, CNAME...). `queryType` is a DnsClient `QueryType` name (`A`, `AAAA`, `MX`...). Returns `UnKnown 找不到 {domain}: Non-existent domain` when nothing is found. |
 | GET | `/api/info` | Machine name, host name, host IP, environment, OS version and processor count. |
 | GET | `/healthz` | Health check. |
 
